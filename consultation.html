@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Консултации — Ties Electric</title>
+<meta name="description" content="[Мета описание: запазете независима електро консултация — за строителни проекти или преди покупка на имот.]">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="hero page-hero">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--accent)">Консултации</span>
+    <h1>Независим електро съвет, преди да вземете решение</h1>
+    <p class="lead">Независимо дали планирате строителен проект, или обмисляте покупка на имот, кратка експертна консултация може да ви спести скъпи изненади.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid g2">
+      <div class="card path reveal">
+        <span class="tag">Фирми и инвеститори</span>
+        <h3>Консултация по проект</h3>
+        <p>[Опишете: преглед на проект, технико-икономическа обосновка, оптимизация на разходите, надзор, експертно становище.]</p>
+        <ul class="checks"><li>[Резултат, напр. писмен преглед]</li><li>[Обичайна продължителност]</li><li>[Цена / „от XXX лв.“ / „по запитване“]</li></ul>
+        <a class="btn btn-primary" href="#book" onclick="document.querySelector('[name=type]').value='project'">Запазете консултация по проект</a>
+      </div>
+      <div class="card path reveal">
+        <span class="tag">Частни купувачи и собственици</span>
+        <h3>Консултация преди покупка</h3>
+        <p>[Опишете: оценяваме електроинсталацията на имот или получена оферта и ви казваме каква е реалната стойност и какви разходи да очаквате.]</p>
+        <ul class="checks"><li>[Оглед на място / преглед на документи]</li><li>[Писмено резюме с рискове и разходи]</li><li>[Цена / „от XXX лв.“]</li></ul>
+        <a class="btn btn-primary" href="#book" onclick="document.querySelector('[name=type]').value='pre-purchase'">Запазете консултация преди покупка</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Как работи</span><h2>Три прости стъпки</h2></div>
+    <div class="grid g3 steps">
+      <div class="step reveal"><h3>Запитване</h3><p>Попълнете формата по-долу с кратко описание.</p></div>
+      <div class="step reveal"><h3>Разговор или оглед</h3><p>[Обаждане, видеосрещa или оглед на място в рамките на X дни.]</p></div>
+      <div class="step reveal"><h3>Получавате съвет</h3><p>[Ясни препоръки — устно или писмено.]</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap split" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">Запазване</span><h2>Заявете консултация</h2>
+      <p>Разкажете ни накратко за ситуацията си. Ще потвърдим час и цена, преди да насрочим каквото и да било.</p>
+      <ul class="checks"><li>Без ангажимент за последваща поръчка</li><li>Отговор в рамките на [1–2] работни дни</li><li>[Езици на обслужване]</li></ul>
+    </div>
+    <div class="form-box reveal">
+      <form data-form>
+        <div class="field"><label for="type">Вид консултация</label>
+          <select id="type" name="type"><option value="project">Консултация по проект (фирма)</option><option value="pre-purchase">Консултация преди покупка (частно лице)</option><option value="other">Друго</option></select></div>
+        <div class="row">
+          <div class="field"><label for="name">Име и фамилия</label><input id="name" name="name" required></div>
+          <div class="field"><label for="company">Фирма (по избор)</label><input id="company" name="company"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="email">Имейл</label><input id="email" name="email" type="email" required></div>
+          <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel"></div>
+        </div>
+        <div class="field"><label for="date">Предпочитана дата</label><input id="date" name="date" type="date"></div>
+        <div class="field"><label for="msg">Опишете ситуацията</label><textarea id="msg" name="message" required placeholder="[напр. вид сграда, големина, местоположение, какво искате да научите]"></textarea></div>
+        <button class="btn btn-primary" type="submit">Изпратете запитване</button>
+        <p class="note" style="margin-top:12px">С изпращането приемате нашата <a href="#">политика за поверителност</a>.</p>
+        <div class="form-msg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакти — Ties Electric</title>
+<meta name="description" content="[Мета описание: свържете се с Ties Electric, за да поискате оферта за проект.]">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="hero page-hero">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--accent)">Контакти</span>
+    <h1>Поискайте оферта за проект</h1>
+    <p class="lead">Изпратете ни обхвата, чертежите или тръжната документация. Отговаряме в рамките на [X] работни дни.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split" style="align-items:start">
+    <div class="form-box reveal">
+      <form data-form>
+        <input type="hidden" name="type" value="quote">
+        <div class="row">
+          <div class="field"><label for="name">Име и фамилия</label><input id="name" name="name" required></div>
+          <div class="field"><label for="company">Фирма</label><input id="company" name="company" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="email">Имейл</label><input id="email" name="email" type="email" required></div>
+          <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="ptype">Вид проект</label>
+            <select id="ptype" name="project_type"><option>Търговска сграда</option><option>Жилищно строителство</option><option>Промишлен обект</option><option>Инфраструктура</option><option>Друго</option></select></div>
+          <div class="field"><label for="stage">Етап на проекта</label>
+            <select id="stage" name="stage"><option>Идея / обосновка</option><option>Проектиране</option><option>Търг</option><option>В строеж</option></select></div>
+        </div>
+        <div class="field"><label for="msg">Описание на проекта</label><textarea id="msg" name="message" required placeholder="[Местоположение, големина, срок, обхват на електро част]"></textarea></div>
+        <button class="btn btn-primary" type="submit">Изпратете запитване</button>
+        <p class="note" style="margin-top:12px">Трябва да споделите големи чертежи? Отговорете на нашия имейл и ги прикачете.</p>
+        <div class="form-msg"></div>
+      </form>
+    </div>
+    <div class="reveal">
+      <h2>Свържете се с нас</h2>
+      <ul class="contact-list" id="contact-details"></ul>
+      <div class="placeholder-img" style="min-height:220px">[Вградена карта (Google Maps) / снимка на офиса]</div>
+      <p class="note" style="margin-top:20px">Частно лице ли сте? Използвайте <a href="consultation.html"><b>формата за консултация</b></a>.</p>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById("contact-details").innerHTML = `
+    <li><b>Телефон</b>${CONFIG.phone}</li>
+    <li><b>Имейл</b>${CONFIG.email}</li>
+    <li><b>Адрес</b>${CONFIG.address}</li>
+    <li><b>Работно време</b>${CONFIG.hours}</li>`;
+</script>
+</body>
+</html>
