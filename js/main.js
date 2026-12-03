@@ -1,5 +1,5 @@
 /* ===== Ties Electric — общ скрипт =====
-   Редактирайте CONFIG на едно място — хедърът, футърът и контактите се обновяват на всички страници. */
+   Редактирайте CONFIG на едно място: хедърът, футърът и контактите се обновяват на всички страници. */
 const CONFIG = {
   company: "Ties Electric",
   legalName: "[ПЪЛНО ИМЕ НА ФИРМАТА]",
@@ -9,13 +9,11 @@ const CONFIG = {
   address: "[ул. Улица № 0, Град, България]",
   hours: "[Пон–Пет, 08:30–17:30]",
   regNumber: "[ЕИК / ДДС №]",
-  linkedin: "#",
   // Адрес, към който се изпращат формите (Formspree / Netlify / собствен сървър).
   formEndpoint: "[FORM_ENDPOINT_URL]"
 };
 
 const NAV = [
-  ["index.html", "Начало"],
   ["services.html", "Услуги"],
   ["consultation.html", "Консултации"],
   ["projects.html", "Проекти"],
@@ -25,66 +23,49 @@ const NAV = [
 function buildChrome() {
   const page = location.pathname.split("/").pop() || "index.html";
   const links = NAV.map(([href, label]) =>
-    `<li><a href="${href}" class="${href === page ? "active" : ""}">${label}</a></li>`).join("");
+    `<a href="${href}"${href === page ? ' aria-current="page"' : ""}>${label}</a>`).join("");
 
   document.getElementById("site-header").innerHTML = `
-    <div class="topbar"><div class="wrap">
-      <span>${CONFIG.tagline}</span>
-      <span>${CONFIG.phone} &nbsp;·&nbsp; ${CONFIG.email}</span>
-    </div></div>
-    <header class="site"><div class="wrap">
-      <a class="logo" href="index.html"><span class="logo-mark">⚡</span>${CONFIG.company}</a>
-      <button class="menu-btn" aria-label="Меню" aria-expanded="false">☰ Меню</button>
-      <nav class="main"><ul>${links}
-        <li><a class="btn btn-primary" href="consultation.html" style="border:0;padding:10px 20px">Запазете консултация</a></li>
-      </ul></nav>
-    </div></header>`;
+    <div class="wrap"><div class="top">
+      <a class="logo" href="index.html"><i>⚡</i>${CONFIG.company}</a>
+      <button class="burger" aria-expanded="false" aria-controls="nav" type="button">Меню</button>
+      <nav class="nav" id="nav" aria-label="Основна навигация">${links}
+        <a class="btn btn-red" href="contact.html">Поискайте оферта</a>
+      </nav>
+    </div></div>`;
 
   document.getElementById("site-footer").innerHTML = `
-    <footer class="site"><div class="wrap">
-      <div class="cols">
-        <div>
-          <a class="logo" href="index.html"><span class="logo-mark">⚡</span>${CONFIG.company}</a>
-          <p>${CONFIG.tagline}. Проектиране, изпълнение и техническа експертиза за строителни фирми, инвеститори и собственици.</p>
-        </div>
-        <div><h4>Фирма</h4><ul>${NAV.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></div>
-        <div><h4>Услуги</h4><ul>
-          <li><a href="services.html#design">Проектиране</a></li>
-          <li><a href="services.html#install">Изпълнение</a></li>
-          <li><a href="services.html#testing">Измервания и въвеждане</a></li>
-          <li><a href="consultation.html">Консултации</a></li></ul></div>
-        <div><h4>Контакти</h4><ul>
-          <li>${CONFIG.address}</li><li>${CONFIG.phone}</li><li>${CONFIG.email}</li><li>${CONFIG.hours}</li></ul></div>
-      </div>
-      <div class="copy">
-        <span>© <span id="yr"></span> ${CONFIG.legalName} · ${CONFIG.regNumber}</span>
-        <span><a href="#">Политика за поверителност</a> · <a href="#">Общи условия</a></span>
-      </div>
+    <footer class="site bleed"><div class="wrap">
+      <div><strong>${CONFIG.company}</strong><br>${CONFIG.address}<br>${CONFIG.phone} · ${CONFIG.email}<br>${CONFIG.hours}</div>
+      <div>© <span id="yr"></span> ${CONFIG.legalName} · ${CONFIG.regNumber}<br><a href="#">Политика за поверителност</a> · <a href="#">Общи условия</a></div>
     </div></footer>`;
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  const btn = document.querySelector(".menu-btn"), nav = document.querySelector("nav.main");
+  const btn = document.querySelector(".burger"), nav = document.getElementById("nav");
   btn.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
     btn.setAttribute("aria-expanded", open);
   });
 }
 
-function initReveal() {
-  const els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: .12 });
-  els.forEach(e => io.observe(e));
-}
-
-function initCounters() {
-  document.querySelectorAll("[data-count]").forEach(el => {
-    const target = parseInt(el.dataset.count, 10);
-    if (isNaN(target)) return;
-    let n = 0; const step = Math.max(1, Math.ceil(target / 50));
-    const t = setInterval(() => { n = Math.min(target, n + step); el.textContent = n + (el.dataset.suffix || ""); if (n >= target) clearInterval(t); }, 30);
+// Разпределително табло: едно включено на веднъж, със стрелки нагоре/надолу
+function initBoard() {
+  const tabs = [...document.querySelectorAll(".breaker")];
+  if (!tabs.length) return;
+  const select = i => tabs.forEach((t, n) => {
+    const on = n === i;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const n = (i + (e.key === "ArrowDown" ? 1 : tabs.length - 1)) % tabs.length;
+      select(n); tabs[n].focus();
+    });
   });
 }
 
@@ -94,7 +75,7 @@ function initFilters() {
     const b = e.target.closest("button"); if (!b) return;
     bar.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
     document.querySelectorAll("[data-cat]").forEach(c => {
-      c.style.display = (b.dataset.f === "all" || c.dataset.cat === b.dataset.f) ? "" : "none";
+      c.hidden = !(b.dataset.f === "all" || c.dataset.cat === b.dataset.f);
     });
   });
 }
@@ -122,4 +103,13 @@ function initForms() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => { buildChrome(); initReveal(); initCounters(); initFilters(); initForms(); });
+function fillContact() {
+  const el = document.getElementById("contact-details"); if (!el) return;
+  el.innerHTML = `
+    <dt>Телефон</dt><dd>${CONFIG.phone}</dd>
+    <dt>Имейл</dt><dd>${CONFIG.email}</dd>
+    <dt>Адрес</dt><dd>${CONFIG.address}</dd>
+    <dt>Работно време</dt><dd>${CONFIG.hours}</dd>`;
+}
+
+document.addEventListener("DOMContentLoaded", () => { buildChrome(); initBoard(); initFilters(); initForms(); fillContact(); });

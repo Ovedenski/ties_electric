@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ties Electric — Електроинженерство и консултации</title>
+<meta name="description" content="[Мета описание: електроинженерство, изпълнение и консултации за строителни фирми и инвеститори.]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Версия B: artifact-design =====
+   Идея: спокойна, подредена фирмена страница, която първо помага на
+   посетителя да избере пътя си (фирма или частно лице). Манроуп за заглавия,
+   Inter за текст. Светла и тъмна тема. Червено за действие, жълто като
+   акцент, синьо за дребни детайли.
+   Подредба: хедър, начало с избор на път, услуги като списък, "защо ние",
+   процес, консултации, препоръки, призив за действие. */
+:root {
+  --bg: #ffffff;
+  --surface: #f4f6fa;
+  --fg: #1b2230;
+  --muted: #586274;
+  --line: #e0e4eb;
+  --red: #c8102e;
+  --red-hover: #9d0d24;
+  --on-red: #ffffff;
+  --yellow: #f5b700;
+  --on-yellow: #1b2230;
+  --blue: #2f5f9e;
+  --blue-soft: #e8eff8;
+  --head: "Manrope", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --body: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151c; --surface: #1b202b; --fg: #eef1f6; --muted: #a3acbb; --line: #2b3240;
+    --red: #e5324d; --red-hover: #f0536a; --on-red: #ffffff;
+    --blue: #8db2e6; --blue-soft: #1e2b40; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151c; --surface: #1b202b; --fg: #eef1f6; --muted: #a3acbb; --line: #2b3240;
+  --red: #e5324d; --red-hover: #f0536a; --on-red: #ffffff;
+  --blue: #8db2e6; --blue-soft: #1e2b40; color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 1rem; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--head); text-wrap: balance; line-height: 1.15; letter-spacing: -0.015em; }
+h1 { font-weight: 800; font-size: clamp(2.1rem, 5vw, 3.4rem); }
+h2 { font-weight: 700; font-size: clamp(1.55rem, 3vw, 2.1rem); margin-bottom: 0.6rem; }
+h3 { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.35rem; }
+p { max-width: 65ch; }
+.muted { color: var(--muted); }
+.lead { font-size: 1.125rem; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 0.95rem var(--body); text-decoration: none; padding: 0.75rem 1.4rem; border-radius: 8px; border: 1.5px solid var(--fg); background: transparent; color: var(--fg); cursor: pointer; transition: background .15s, color .15s; }
+.btn:hover { background: var(--fg); color: var(--bg); }
+.btn-red { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.btn-red:hover { background: var(--red-hover); border-color: var(--red-hover); color: var(--on-red); }
+.btn-yellow { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
+.btn-yellow:hover { background: var(--on-yellow); border-color: var(--on-yellow); color: var(--yellow); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+
+/* Header */
+header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 68px; }
+.logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font: 800 1.2rem var(--head); }
+.logo i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--yellow); color: var(--on-yellow); font-style: normal; font-size: 1rem; }
+.nav { display: flex; align-items: center; gap: 1.5rem; }
+.nav a:not(.btn) { text-decoration: none; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+.nav a:not(.btn):hover { color: var(--fg); }
+.nav .btn { padding: 0.5rem 1rem; }
+.icon-btn { background: none; border: 1.5px solid var(--line); color: var(--fg); border-radius: 8px; width: 38px; height: 38px; cursor: pointer; font-size: 1rem; }
+.icon-btn:hover { border-color: var(--fg); }
+.burger { display: none; width: auto; padding: 0 0.8rem; font: 600 0.9rem var(--body); }
+
+/* Hero */
+.hero { padding: 4.5rem 0 4rem; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 3.5rem; align-items: start; }
+.hero h1 { margin-bottom: 1.1rem; }
+.chooser { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+.chooser > h2 { font-size: 1.15rem; margin-bottom: 0.9rem; }
+.choice { display: block; text-decoration: none; padding: 1rem 1.1rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); }
+.choice + .choice { margin-top: 0.7rem; }
+.choice:hover { border-color: var(--red); }
+.choice b { display: block; font: 700 1rem var(--head); margin-bottom: 0.15rem; }
+.choice span { font-size: 0.92rem; color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; padding: 1.4rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 0; }
+.facts div { min-width: 0; }
+.facts dt { font-size: 0.85rem; color: var(--muted); }
+.facts dd { font: 700 1.2rem var(--head); }
+
+section { padding: 4.5rem 0; }
+.alt-band { background: var(--surface); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.head { margin-bottom: 2.2rem; }
+
+/* Services: plain list with separators, not a wall of cards */
+.services { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+.services li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.services .ic { width: 44px; height: 44px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-size: 1.15rem; }
+.services p { color: var(--muted); font-size: 0.97rem; }
+.services a.more { display: inline-block; margin-top: 0.4rem; font-size: 0.92rem; font-weight: 600; text-decoration-color: var(--red); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+
+/* Why us */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+.ph-img { min-height: 340px; border-radius: 14px; border: 1.5px dashed var(--line); display: grid; place-items: center; text-align: center; padding: 1.2rem; color: var(--muted); font-size: 0.92rem; background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 14px, var(--bg) 14px, var(--bg) 28px); }
+.checks { list-style: none; margin: 1.2rem 0 1.6rem; }
+.checks li { position: relative; padding-left: 1.9rem; margin-bottom: 0.7rem; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.9rem; height: 0.5rem; border-left: 3px solid var(--red); border-bottom: 3px solid var(--red); transform: rotate(-45deg) translateY(-30%); }
+
+/* Process (real sequence) */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: s; }
+.steps li { counter-increment: s; padding-top: 1rem; border-top: 3px solid var(--line); }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); color: var(--on-yellow); font: 700 0.85rem var(--head); margin-bottom: 0.6rem; }
+.steps p { color: var(--muted); font-size: 0.95rem; }
+
+/* Consultation band: two paths side by side */
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.path { border: 1px solid var(--line); border-radius: 14px; padding: 1.8rem; background: var(--bg); display: flex; flex-direction: column; align-items: flex-start; }
+.path.primary { border-top: 4px solid var(--red); }
+.path .tag { font-size: 0.85rem; font-weight: 600; color: var(--blue); background: var(--blue-soft); padding: 0.2rem 0.7rem; border-radius: 99px; margin-bottom: 0.9rem; }
+.path p { color: var(--muted); margin: 0.2rem 0 1.4rem; }
+.path .btn { margin-top: auto; }
+
+/* Testimonial + logos */
+.logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 2.6rem; }
+.logos div { border: 1.5px dashed var(--line); border-radius: 10px; padding: 1.4rem 0.4rem; text-align: center; font-size: 0.88rem; color: var(--muted); }
+blockquote { font: 600 clamp(1.2rem, 2.4vw, 1.6rem)/1.45 var(--head); max-width: 36em; }
+.cite { margin-top: 0.7rem; color: var(--muted); font-size: 0.93rem; }
+
+/* CTA + footer */
+.cta { background: var(--red); color: var(--on-red); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 4rem max(16px, env(safe-area-inset-right, 0px)) 4rem max(16px, env(safe-area-inset-left, 0px)); }
+.cta h2 { color: var(--on-red); }
+.cta p { color: rgba(255,255,255,.88); }
+footer.site-foot { margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 2.4rem max(16px, env(safe-area-inset-right, 0px)) 2.4rem max(16px, env(safe-area-inset-left, 0px)); border-top: 4px solid var(--yellow); font-size: 0.92rem; color: var(--muted); }
+footer.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.4rem; }
+footer.site-foot strong { color: var(--fg); font-family: var(--head); }
+footer.site-foot a { text-decoration: none; }
+footer.site-foot a:hover { color: var(--red); }
+
+@media (max-width: 900px) {
+  .burger { display: inline-block; }
+  .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1rem max(16px, env(safe-area-inset-left, 0px)) 1.4rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav.open { display: flex; }
+  .hero, .split, .paths { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 3rem 0; gap: 2.2rem; }
+  .services { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section { padding: 3.2rem 0; }
+}
+@media (max-width: 520px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="index-artifact-design.html"><i>⚡</i>Ties Electric</a>
+    <nav class="nav" id="nav" aria-label="Основна навигация">
+      <a href="services.html">Услуги</a>
+      <a href="consultation.html">Консултации</a>
+      <a href="projects.html">Проекти</a>
+      <a href="contact.html">Контакти</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Смяна на темата" title="Светла / тъмна тема">◐</button>
+      <a class="btn btn-red" href="contact.html">Поискайте оферта</a>
+    </nav>
+    <button class="icon-btn burger" aria-expanded="false" aria-controls="nav" type="button">Меню</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Електроинсталации за сгради, проектирани и изградени в срок.</h1>
+      <p class="lead">[Едно изречение за вас: проектираме, изграждаме и въвеждаме в експлоатация електрически системи за строители, инвеститори и собственици, и даваме независим съвет, преди да вземете решение.]</p>
+      <div class="btn-row">
+        <a class="btn btn-red" href="contact.html">Поискайте оферта за проект</a>
+        <a class="btn" href="services.html">Вижте услугите</a>
+      </div>
+    </div>
+    <aside class="chooser" aria-labelledby="chooser-h">
+      <h2 id="chooser-h">С какво можем да помогнем?</h2>
+      <a class="choice" href="contact.html"><b>Строя или инвестирам</b><span>Проектиране, изпълнение и въвеждане на електро част.</span></a>
+      <a class="choice" href="consultation.html?type=project"><b>Имам проект и искам второ мнение</b><span>Преглед на проект, оптимизация, надзор.</span></a>
+      <a class="choice" href="consultation.html?type=pre-purchase"><b>Купувам или ремонтирам имот</b><span>Оглед на инсталацията и съвет, преди да подпишете.</span></a>
+    </aside>
+  </div>
+
+  <dl class="facts" aria-label="Фирмата с числа">
+    <div><dt>Опит в сектора</dt><dd>[15+] години</dd></div>
+    <div><dt>Реализирани обекти</dt><dd>[120+]</dd></div>
+    <div><dt>Правоспособни инженери</dt><dd>[XX]</dd></div>
+    <div><dt>Изградена мощност</dt><dd>[XX MW]</dd></div>
+  </dl>
+</main>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>Какво правим</h2>
+      <p class="lead">От първия чертеж до въвеждането в експлоатация, при един отговорен екип.</p>
+    </div>
+    <ul class="services">
+      <li><span class="ic" aria-hidden="true">✎</span><div><h3>Проектиране</h3><p>[Кратко описание: баланс на мощностите, еднолинейни схеми, осветление, заземяване, BIM координация.]</p><a class="more" href="services.html#design">Научете повече</a></div></li>
+      <li><span class="ic" aria-hidden="true">⚡</span><div><h3>Изпълнение</h3><p>[Кратко описание: монтаж на НН и СН инсталации, табла и кабелни трасета в търговски и промишлени сгради.]</p><a class="more" href="services.html#install">Научете повече</a></div></li>
+      <li><span class="ic" aria-hidden="true">✔</span><div><h3>Измервания и въвеждане</h3><p>[Кратко описание: проверки, измервания, протоколи и екзекутивна документация.]</p><a class="more" href="services.html#testing">Научете повече</a></div></li>
+      <li><span class="ic" aria-hidden="true">☰</span><div><h3>Техническа консултация</h3><p>[Кратко описание: преглед на проекти и оферти, надзор и експертни становища.]</p><a class="more" href="services.html#consulting">Научете повече</a></div></li>
+      <li><span class="ic" aria-hidden="true">☀</span><div><h3>Енергийни системи</h3><p>[По избор: фотоволтаици, зарядни станции. Премахнете, ако не предлагате.]</p><a class="more" href="services.html#energy">Научете повече</a></div></li>
+      <li><span class="ic" aria-hidden="true">⚙</span><div><h3>Поддръжка</h3><p>[По избор: сервизни договори и аварийна помощ. Премахнете, ако не предлагате.]</p><a class="more" href="services.html#energy">Научете повече</a></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt-band">
+  <div class="wrap split">
+    <div class="ph-img">[Снимка: инженер на обект / монтаж на разпределително табло]</div>
+    <div>
+      <h2>Защо строителите ни избират</h2>
+      <ul class="checks">
+        <li><b>Една точка на отговорност.</b> От проекта до предаването.</li>
+        <li><b>Съответствие с нормите.</b> [Посочете наредби и стандарти.]</li>
+        <li><b>Прозрачен график.</b> Ясни етапи и редовно отчитане.</li>
+        <li><b>Лицензирани и застраховани.</b> [Сертификати, застраховка.]</li>
+      </ul>
+      <a class="btn" href="projects.html">Вижте проектите ни</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Как протича един проект</h2></div>
+    <ol class="steps">
+      <li><h3>Задание</h3><p>[Преглеждаме чертежи, обхват и ограничения.]</p></li>
+      <li><h3>Оферта</h3><p>[Ясен обхват, срок и цена.]</p></li>
+      <li><h3>Изпълнение</h3><p>[Проектиране и монтаж с редовни отчети от обекта.]</p></li>
+      <li><h3>Предаване</h3><p>[Изпитвания, протоколи и екзекутивна документация.]</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt-band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Консултации</h2>
+      <p class="lead">Независим съвет, преди да вземете скъпо решение.</p>
+    </div>
+    <div class="paths">
+      <div class="path primary">
+        <span class="tag">Фирми и инвеститори</span>
+        <h3>Консултация по проект</h3>
+        <p>[Преглед на проект, оптимизация на разходите, технически спецификации за търг, надзор и експертно становище.]</p>
+        <a class="btn btn-red" href="consultation.html?type=project">Запазете консултация</a>
+      </div>
+      <div class="path">
+        <span class="tag">Частни купувачи</span>
+        <h3>Консултация преди покупка</h3>
+        <p>[Преглеждаме електроинсталацията на имот или получена оферта и ви казваме какво да очаквате като разходи.]</p>
+        <a class="btn" href="consultation.html?type=pre-purchase">Запазете консултация</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Клиенти и партньори</h2></div>
+    <div class="logos"><div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div></div>
+    <blockquote>„[Отзив от клиент: едно-две изречения за срокове, качество или комуникация.]“</blockquote>
+    <p class="cite">[Име], [длъжност], [фирма]</p>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Планирате проект?</h2>
+    <p>Изпратете документацията и ще отговорим с оферта до [X] работни дни.</p>
+    <div class="btn-row"><a class="btn btn-yellow" href="contact.html">Поискайте оферта</a></div>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div><strong>Ties Electric</strong><br>[ул. Улица № 0, Град] · [+359 000 000 000] · [office@example.com]</div>
+    <div>© <span id="yr"></span> [ПЪЛНО ИМЕ НА ФИРМАТА] · [ЕИК / ДДС №]<br><a href="#">Политика за поверителност</a> · <a href="#">Общи условия</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const burger = document.querySelector(".burger"), nav = document.getElementById("nav");
+burger.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+
+// Theme toggle: remembered per browser, page works without storage
+const root = document.documentElement;
+try { const t = localStorage.getItem("ties-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = dark ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("ties-theme", next); } catch (e) {}
+});
+</script>
+</body>
+</html>

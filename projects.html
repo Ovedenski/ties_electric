@@ -6,42 +6,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Проекти — Ties Electric</title>
 <meta name="description" content="[Мета описание: избрани реализирани електро проекти.]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="site-header"></div>
 
-<section class="hero page-hero">
+<header class="page-head grid-paper bleed">
   <div class="wrap">
-    <span class="eyebrow" style="color:var(--accent)">Проекти</span>
-    <h1>Избрани референции</h1>
+    <h1>Реализирани обекти</h1>
     <p class="lead">[Кратко въведение за видовете сгради и клиенти, с които работите.]</p>
   </div>
-</section>
+</header>
 
-<section>
+<main>
+  <section>
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Филтър по вид обект">
+        <button class="on" data-f="all">Всички</button>
+        <button data-f="commercial">Търговски</button>
+        <button data-f="residential">Жилищни</button>
+        <button data-f="industrial">Промишлени</button>
+      </div>
+
+      <div class="drawings">
+        <article class="drawing" data-cat="commercial">
+          <div class="view">[Снимка или чертеж на проекта]</div>
+          <div class="titleblock">
+            <div class="name">[Име на проект]</div>
+            <div class="k">Вид</div><div class="v">Търговски</div>
+            <div class="k">Град, година</div><div class="v">[Град], [година]</div>
+            <div class="k">Мощност</div><div class="v">[0,0 MVA]</div>
+            <div class="desc">[Обхват: напр. пълна електроинсталация на 12-етажна офис сграда.]</div>
+          </div>
+        </article>
+        <article class="drawing" data-cat="residential">
+          <div class="view">[Снимка или чертеж на проекта]</div>
+          <div class="titleblock">
+            <div class="name">[Име на проект]</div>
+            <div class="k">Вид</div><div class="v">Жилищен</div>
+            <div class="k">Град, година</div><div class="v">[Град], [година]</div>
+            <div class="k">Мощност</div><div class="v">[0,0 MVA]</div>
+            <div class="desc">[Описание на обхвата.]</div>
+          </div>
+        </article>
+        <article class="drawing" data-cat="industrial">
+          <div class="view">[Снимка или чертеж на проекта]</div>
+          <div class="titleblock">
+            <div class="name">[Име на проект]</div>
+            <div class="k">Вид</div><div class="v">Промишлен</div>
+            <div class="k">Град, година</div><div class="v">[Град], [година]</div>
+            <div class="k">Мощност</div><div class="v">[0,0 MVA]</div>
+            <div class="desc">[Описание на обхвата.]</div>
+          </div>
+        </article>
+        <article class="drawing" data-cat="commercial">
+          <div class="view">[Снимка или чертеж на проекта]</div>
+          <div class="titleblock">
+            <div class="name">[Име на проект]</div>
+            <div class="k">Вид</div><div class="v">Търговски</div>
+            <div class="k">Град, година</div><div class="v">[Град], [година]</div>
+            <div class="k">Мощност</div><div class="v">[0,0 MVA]</div>
+            <div class="desc">[Описание на обхвата.]</div>
+          </div>
+        </article>
+        <article class="drawing" data-cat="residential">
+          <div class="view">[Снимка или чертеж на проекта]</div>
+          <div class="titleblock">
+            <div class="name">[Име на проект]</div>
+            <div class="k">Вид</div><div class="v">Жилищен</div>
+            <div class="k">Град, година</div><div class="v">[Град], [година]</div>
+            <div class="k">Мощност</div><div class="v">[0,0 MVA]</div>
+            <div class="desc">[Описание на обхвата.]</div>
+          </div>
+        </article>
+        <article class="drawing" data-cat="industrial">
+          <div class="view">[Снимка или чертеж на проекта]</div>
+          <div class="titleblock">
+            <div class="name">[Име на проект]</div>
+            <div class="k">Вид</div><div class="v">Промишлен</div>
+            <div class="k">Град, година</div><div class="v">[Град], [година]</div>
+            <div class="k">Мощност</div><div class="v">[0,0 MVA]</div>
+            <div class="desc">[Описание на обхвата.]</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="closing bleed">
   <div class="wrap">
-    <div class="filters">
-      <button class="on" data-f="all">Всички</button>
-      <button data-f="commercial">Търговски</button>
-      <button data-f="residential">Жилищни</button>
-      <button data-f="industrial">Промишлени</button>
-    </div>
-    <div class="grid g3">
-      <article class="card project" data-cat="commercial"><div class="placeholder-img">[Снимка на проект]</div><div class="body"><div class="meta">Търговски · [Година] · [Град]</div><h3>[Име на проект]</h3><p>[Обхват: напр. пълна електроинсталация, 0,0 MVA, 12 етажа.]</p></div></article>
-      <article class="card project" data-cat="residential"><div class="placeholder-img">[Снимка на проект]</div><div class="body"><div class="meta">Жилищен · [Година] · [Град]</div><h3>[Име на проект]</h3><p>[Описание на обхвата.]</p></div></article>
-      <article class="card project" data-cat="industrial"><div class="placeholder-img">[Снимка на проект]</div><div class="body"><div class="meta">Промишлен · [Година] · [Град]</div><h3>[Име на проект]</h3><p>[Описание на обхвата.]</p></div></article>
-      <article class="card project" data-cat="commercial"><div class="placeholder-img">[Снимка на проект]</div><div class="body"><div class="meta">Търговски · [Година] · [Град]</div><h3>[Име на проект]</h3><p>[Описание на обхвата.]</p></div></article>
-      <article class="card project" data-cat="residential"><div class="placeholder-img">[Снимка на проект]</div><div class="body"><div class="meta">Жилищен · [Година] · [Град]</div><h3>[Име на проект]</h3><p>[Описание на обхвата.]</p></div></article>
-      <article class="card project" data-cat="industrial"><div class="placeholder-img">[Снимка на проект]</div><div class="body"><div class="meta">Промишлен · [Година] · [Град]</div><h3>[Име на проект]</h3><p>[Описание на обхвата.]</p></div></article>
-    </div>
+    <h2>Имате подобен проект?</h2>
+    <p>Споделете обхвата и срока. Ще ви кажем как можем да помогнем.</p>
+    <div class="btn-row"><a class="btn btn-yellow" href="contact.html">Свържете се с нас</a></div>
   </div>
-</section>
-
-<section class="cta"><div class="wrap">
-  <h2>Имате подобен проект?</h2><p>Споделете обхвата и срока — ще ви кажем как можем да помогнем.</p>
-  <div class="btn-row"><a class="btn btn-primary" href="contact.html">Свържете се с нас</a></div>
-</div></section>
+</div>
 
 <div id="site-footer"></div>
 <script src="js/main.js"></script>

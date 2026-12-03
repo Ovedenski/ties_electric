@@ -6,111 +6,188 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ties Electric — Електроинженерство и консултации</title>
 <meta name="description" content="[Мета описание: електроинженерство, изпълнение и консултации за строителни фирми и инвеститори.]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="site-header"></div>
 
-<section class="hero">
+<header class="hero grid-paper bleed">
   <div class="wrap">
-    <span class="eyebrow" style="color:var(--accent)">Електроинженерен партньор за строителни фирми</span>
-    <h1>Надеждни електрически системи за вашите строителни обекти — в срок.</h1>
-    <p class="lead">[Едно изречение за ценностното предложение: проектираме, изпълняваме и въвеждаме в експлоатация електрически системи за строители, инвеститори и собственици — и съветваме по технически решения, преди да са станали скъпи.]</p>
+    <h1>Токът стига до всяка стая, както е начертан.</h1>
+    <p class="lead">[Едно изречение за вас: проектираме, изграждаме и въвеждаме в експлоатация електрическите инсталации на сгради за строители и инвеститори, и казваме какво струва едно решение, преди да сте го взели.]</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="contact.html">Поискайте оферта</a>
-      <a class="btn btn-ghost" href="consultation.html">Запазете консултация</a>
+      <a class="btn btn-red" href="contact.html">Поискайте оферта за проект</a>
+      <a class="btn" href="consultation.html">Запазете консултация</a>
     </div>
+
+    <div class="diagram-box">
+      <svg class="diagram" viewBox="0 0 1180 290" role="img" aria-label="Еднолинейна схема: мрежа, трафопост, главно разпределително табло и четири групи консуматори">
+        <path class="wire d1" pathLength="1" d="M92 145 H228"/>
+        <circle class="sym" cx="70" cy="145" r="22"/>
+        <text x="62" y="150" font-size="16">~</text>
+        <text x="30" y="190">Мрежа СН</text>
+        <circle class="sym" cx="252" cy="145" r="24"/>
+        <circle class="sym" cx="290" cy="145" r="24"/>
+        <path class="wire d2" pathLength="1" d="M314 145 H470"/>
+        <text x="236" y="198" class="t-title">Трафопост</text>
+        <rect class="brk" x="378" y="135" width="20" height="20"/>
+        <text x="352" y="182">Главен автомат</text>
+        <path class="bus d3" pathLength="1" d="M520 45 V245"/>
+        <path class="wire d3" pathLength="1" d="M470 145 H520"/>
+        <text x="448" y="272" class="t-title">Главно табло</text>
+        <path class="wire d4" pathLength="1" d="M520 60 H900"/>
+        <path class="wire d4" pathLength="1" d="M520 120 H900"/>
+        <path class="wire d5" pathLength="1" d="M520 180 H900"/>
+        <path class="wire d6" pathLength="1" d="M520 240 H900"/>
+        <rect class="brk" x="640" y="50" width="18" height="20"/>
+        <rect class="brk" x="640" y="110" width="18" height="20"/>
+        <rect class="brk" x="640" y="170" width="18" height="20"/>
+        <rect class="brk" x="640" y="230" width="18" height="20"/>
+        <circle class="live" cx="912" cy="60" r="10"/>
+        <circle class="live" cx="912" cy="120" r="10"/>
+        <circle class="live" cx="912" cy="180" r="10"/>
+        <circle class="live" cx="912" cy="240" r="10"/>
+        <text x="936" y="65">Осветление и аварийно осветление</text>
+        <text x="936" y="125">Контакти и силови инсталации</text>
+        <text x="936" y="185">Асансьори, ОВК, помпи</text>
+        <text x="936" y="245">Слаботокови системи</text>
+      </svg>
+    </div>
+    <p class="diagram-note">Еднолинейна схема: от мрежата до консуматорите. Това е документът, по който работим на всеки обект.</p>
   </div>
-</section>
+</header>
 
-<div class="stats"><div class="wrap">
-  <div class="stat"><b data-count="15" data-suffix="+">[15+]</b><span>Години опит</span></div>
-  <div class="stat"><b data-count="120" data-suffix="+">[120+]</b><span>Реализирани проекта</span></div>
-  <div class="stat"><b>[XX]</b><span>Правоспособни инженери</span></div>
-  <div class="stat"><b>[XX MW]</b><span>Изградена мощност</span></div>
-</div></div>
+<main>
+  <section>
+    <div class="wrap plate-wrap">
+      <div>
+        <h2>Малък екип, който отговаря за цялата инсталация</h2>
+        <p>[Разкажете в 2-3 изречения кои сте, с какви сгради работите и защо строителите ви се връщат. Например: работим по жилищни комплекси, офис и промишлени сгради и поемаме отговорност от проекта до предаването.]</p>
+        <p>[Посочете нормите, по които работите, например наредби и стандарти.]</p>
+        <div class="btn-row"><a class="btn" href="projects.html">Вижте реализирани проекти</a></div>
+      </div>
+      <div class="plate" aria-label="Данни за фирмата">
+        <h3>Ties Electric</h3>
+        <dl>
+          <dt>Основана</dt><dd>[година]</dd>
+          <dt>Опит в сектора</dt><dd>[15+] години</dd>
+          <dt>Реализирани обекти</dt><dd>[120+]</dd>
+          <dt>Правоспособни инженери</dt><dd>[XX]</dd>
+          <dt>Напрежение</dt><dd>НН и СН</dd>
+          <dt>Изградена мощност</dt><dd>[XX MW]</dd>
+        </dl>
+        <i></i>
+      </div>
+    </div>
+  </section>
 
-<section>
+  <section class="rule">
+    <div class="wrap">
+      <h2>Услугите, подредени като табло</h2>
+      <p class="lead">Изберете автомат, за да видите какво включва услугата.</p>
+
+      <div class="board">
+        <ul class="breakers" role="tablist" aria-label="Услуги">
+          <li><button class="breaker" role="tab" aria-selected="true" aria-controls="p0" id="t0"><span class="sw"></span>Проектиране</button></li>
+          <li><button class="breaker" role="tab" aria-selected="false" aria-controls="p1" id="t1" tabindex="-1"><span class="sw"></span>Изпълнение</button></li>
+          <li><button class="breaker" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"><span class="sw"></span>Измервания и въвеждане</button></li>
+          <li><button class="breaker" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1"><span class="sw"></span>Техническа консултация</button></li>
+          <li><button class="breaker" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1"><span class="sw"></span>Енергийни системи</button></li>
+          <li><button class="breaker" role="tab" aria-selected="false" aria-controls="p5" id="t5" tabindex="-1"><span class="sw"></span>Поддръжка</button></li>
+        </ul>
+        <div>
+          <div class="detail" role="tabpanel" id="p0" aria-labelledby="t0">
+            <h3>Проектиране</h3>
+            <p>[Кратко описание: от баланса на мощностите до работните чертежи, съгласувани с останалите части на проекта.]</p>
+            <ul><li>Изчисляване на товари и баланс на мощностите</li><li>Еднолинейни и принципни схеми</li><li>Осветление, заземяване и мълниезащита</li></ul>
+            <a class="more" href="services.html#design">Всичко за проектирането</a>
+          </div>
+          <div class="detail" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+            <h3>Изпълнение</h3>
+            <p>[Кратко описание: монтаж на нисковолтови и средноволтови инсталации в търговски, жилищни и промишлени сгради.]</p>
+            <ul><li>Разпределителни табла и касети</li><li>Кабелни трасета и скари</li><li>Монтаж по график, с редовни отчети</li></ul>
+            <a class="more" href="services.html#install">Всичко за изпълнението</a>
+          </div>
+          <div class="detail" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+            <h3>Измервания и въвеждане</h3>
+            <p>[Кратко описание: проверки и измервания, след които получавате протоколи и екзекутивна документация.]</p>
+            <ul><li>Изолационно съпротивление и импеданс на контура</li><li>Настройки на защитите</li><li>Протоколи за съответствие</li></ul>
+            <a class="more" href="services.html#testing">Всичко за въвеждането</a>
+          </div>
+          <div class="detail" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+            <h3>Техническа консултация</h3>
+            <p>[Кратко описание: независим преглед на проекти, оферти и обекти, за фирми и за частни купувачи.]</p>
+            <ul><li>Преглед на проект и оптимизация на разходите</li><li>Надзор и експертни становища</li><li>Оглед на имот преди покупка</li></ul>
+            <a class="more" href="services.html#consulting">Всичко за консултациите</a>
+          </div>
+          <div class="detail" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+            <h3>Енергийни системи</h3>
+            <p>[По избор: фотоволтаици, зарядни станции, енергийна ефективност. Премахнете, ако не предлагате.]</p>
+            <ul><li>[Точка 1]</li><li>[Точка 2]</li></ul>
+            <a class="more" href="services.html#energy">Повече</a>
+          </div>
+          <div class="detail" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+            <h3>Поддръжка</h3>
+            <p>[По избор: сервизни договори и аварийна помощ. Премахнете, ако не предлагате.]</p>
+            <ul><li>[Точка 1]</li><li>[Точка 2]</li></ul>
+            <a class="more" href="services.html#maintenance">Повече</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap">
+      <h2>Кой сте вие определя как започваме</h2>
+      <p class="lead" style="margin-bottom:2rem">Фирмите получават инженерен партньор. Частните купувачи получават независимо мнение, преди да платят.</p>
+      <div class="paths">
+        <div class="path path-firm">
+          <h3>За строителни фирми и инвеститори</h3>
+          <p>[Преглед на проект, оптимизация на разходите, технически спецификации за търг, надзор на обекта и експертно становище.]</p>
+          <a class="btn" href="consultation.html?type=project">Консултация по проект</a>
+        </div>
+        <div class="path path-private">
+          <h3>За частни купувачи</h3>
+          <p>[Купувате или ремонтирате имот? Преглеждаме електроинсталацията и ви казваме какво да очаквате, преди да подпишете.]</p>
+          <a class="btn" href="consultation.html?type=pre-purchase">Консултация преди покупка</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap">
+      <h2>Как протича един проект</h2>
+      <ol class="steps">
+        <li><h3>Задание</h3><p>[Преглеждаме чертежи, обхват и ограничения.]</p></li>
+        <li><h3>Оферта</h3><p>[Ясен обхват, срок и цена.]</p></li>
+        <li><h3>Изпълнение</h3><p>[Проектиране и монтаж с редовни отчети от обекта.]</p></li>
+        <li><h3>Предаване</h3><p>[Изпитвания, протоколи и екзекутивна документация.]</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap">
+      <h2>Работили сме с</h2>
+      <div class="logos"><div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div></div>
+      <blockquote>„[Отзив от клиент: едно-две изречения за срокове, качество или комуникация.]“</blockquote>
+      <p class="cite">[Име], [длъжност], [фирма]</p>
+    </div>
+  </section>
+</main>
+
+<div class="closing bleed">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Какво правим</span>
-      <h2>Пълен набор електро услуги за строителството</h2>
-      <p class="lead">От първия чертеж до въвеждане в експлоатация — един отговорен екип.</p>
-    </div>
-    <div class="grid g3">
-      <div class="card reveal"><div class="icon">✎</div><h3>Проектиране</h3><p>[Кратко описание: изчисления на товарите, еднолинейни схеми, силнотокови и осветителни инсталации, BIM координация.]</p><a class="more" href="services.html#design">Научете повече</a></div>
-      <div class="card reveal"><div class="icon">⚡</div><h3>Изпълнение</h3><p>[Кратко описание: монтаж на НН и СН инсталации, разпределителни табла, кабелни трасета за търговски и промишлени сгради.]</p><a class="more" href="services.html#install">Научете повече</a></div>
-      <div class="card reveal"><div class="icon">✔</div><h3>Измервания и въвеждане</h3><p>[Кратко описание: проверки, измервания, документация и предаване съгласно нормативните изисквания.]</p><a class="more" href="services.html#testing">Научете повече</a></div>
-      <div class="card reveal"><div class="icon">☰</div><h3>Техническа консултация</h3><p>[Кратко описание: проверка на проекти, оптимизация на разходите, технически спецификации, надзор и експертни становища.]</p><a class="more" href="services.html#consulting">Научете повече</a></div>
-      <div class="card reveal"><div class="icon">☀</div><h3>Енергийни системи</h3><p>[По избор: фотоволтаици, зарядни станции, енергийна ефективност. Премахнете, ако не предлагате.]</p><a class="more" href="services.html#energy">Научете повече</a></div>
-      <div class="card reveal"><div class="icon">⚙</div><h3>Поддръжка</h3><p>[По избор: сервизни договори и аварийна помощ. Премахнете, ако не предлагате.]</p><a class="more" href="services.html#energy">Научете повече</a></div>
-    </div>
+    <h2>Имате проект, който чака електро част?</h2>
+    <p>Изпратете документацията. Отговаряме с оферта до [X] работни дни.</p>
+    <div class="btn-row"><a class="btn btn-yellow" href="contact.html">Поискайте оферта</a></div>
   </div>
-</section>
-
-<section class="alt">
-  <div class="wrap split">
-    <div class="placeholder-img reveal">[Снимка: инженер на обект / монтаж на разпределително табло]</div>
-    <div class="reveal">
-      <span class="eyebrow">Защо Ties Electric</span>
-      <h2>Инженерна дисциплина, на която можете да разчитате</h2>
-      <ul class="checks">
-        <li><b>Една точка на отговорност</b> — от проекта до предаването.</li>
-        <li><b>Съответствие с нормите</b> — [посочете стандарти и наредби].</li>
-        <li><b>Прозрачен график</b> — ясни етапи и редовно отчитане.</li>
-        <li><b>Лицензирани и застраховани</b> — [сертификати, застраховка].</li>
-      </ul>
-      <a class="btn btn-outline" href="projects.html">Вижте проектите ни</a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Как работим</span>
-      <h2>Ясен процес от заданието до предаването</h2>
-    </div>
-    <div class="grid g4 steps">
-      <div class="step reveal"><h3>Задание</h3><p>[Преглеждаме чертежи, обхват и ограничения.]</p></div>
-      <div class="step reveal"><h3>Оферта</h3><p>[Ясен обхват, срок и цена.]</p></div>
-      <div class="step reveal"><h3>Изпълнение</h3><p>[Проектиране и монтаж с редовни отчети от обекта.]</p></div>
-      <div class="step reveal"><h3>Предаване</h3><p>[Изпитвания, протоколи и екзекутивна документация.]</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Не сте строителна фирма?</span>
-      <h2>Купувате, наемате или ремонтирате? Първо се консултирайте.</h2>
-      <p class="lead">Частни собственици и малки инвеститори могат да запазят независима техническа консултация преди покупка или ремонт — [напр. оглед на електроинсталацията на имот, преглед на получена оферта].</p>
-      <div class="btn-row"><a class="btn btn-primary" href="consultation.html?type=pre-purchase">Консултация преди покупка</a></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head reveal"><span class="eyebrow">Доверяват ни се</span><h2>Клиенти и партньори</h2></div>
-    <div class="logos reveal">
-      <div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div><div>[Лого на клиент]</div>
-    </div>
-    <div class="reveal" style="margin-top:50px">
-      <blockquote>„[Отзив от клиент — едно-две изречения за надеждност, качество или комуникация.]“</blockquote>
-      <div class="cite">[Име], [Длъжност], [Фирма]</div>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <h2>Планирате проект?</h2>
-    <p>Изпратете ни документацията и ще отговорим с оферта в рамките на [X] работни дни.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="contact.html">Поискайте оферта</a><a class="btn btn-ghost" href="consultation.html">Запазете консултация</a></div>
-  </div>
-</section>
+</div>
 
 <div id="site-footer"></div>
 <script src="js/main.js"></script>
